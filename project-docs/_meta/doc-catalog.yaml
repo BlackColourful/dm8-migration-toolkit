@@ -1,0 +1,48 @@
+# 本工具包 project-docs 索引
+# 仅索引 project-docs/ 下的元治理文档；产品文档入口见 docs/ 与根 SKILL.md
+
+version: 1
+updated: 2026-12-15
+
+entries:
+  - path: project-docs/decisions/2026-12-03-target-db-dm8.md
+    type: decision
+    title: 目标库为达梦 DM8（Oracle 兼容系）
+    summary: 明确目标库是 DM8 而非 PG 系数据库，全部方言结论以 DM8 实测为准
+    created: 2026-12-03
+    updated: 2026-12-03
+
+  - path: project-docs/decisions/2026-12-03-no-compat-shim.md
+    type: decision
+    title: 不依赖兼容脚本，靠实测与改写
+    summary: DM8 无厂家函数兼容脚本，URL 参数 compatibleMode=mysql 实测零效果；结论是只改报错的 SQL
+    created: 2026-12-03
+    updated: 2026-12-03
+
+  - path: project-docs/decisions/2026-12-03-skill-symlink-distribution.md
+    type: decision
+    title: 用软链而非复制分发 Skills
+    summary: 工具包一处修改、所有消费方立即生效，避免版本漂移
+    created: 2026-12-03
+    updated: 2026-12-03
+
+  - path: project-docs/plans/2026-12-03-v1.0.0-roadmap.md
+    type: plan
+    title: v1.0.0 路线图与出口条件
+    summary: 从 v0.1.0 首个公开整理版到 v1.0.0 的迭代节奏与验收条件
+    created: 2026-12-03
+    updated: 2026-12-15
+
+  - path: project-docs/plans/2026-12-15-toolkit-smoke-test.md
+    type: plan
+    title: 发布前工具包自检清单
+    summary: 结构、交叉引用、脱敏、脚本一致性、Skill frontmatter 五项检查
+    created: 2026-12-15
+    updated: 2026-12-15
+
+  - path: project-docs/domain/2026-12-03-dm8-migration-process.md
+    type: domain
+    title: 达梦 DM8 迁移标准业务流程
+    summary: 六阶段角色、关键动作、出口条件、状态流转与异常路径
+    created: 2026-12-03
+    updated: 2026-12-03

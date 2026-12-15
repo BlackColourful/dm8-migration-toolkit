@@ -85,7 +85,8 @@ SELECT * FROM DBA_SYS_PRIVS WHERE GRANTEE = '<用户>';
 | 文档 | 模板 | 落地位置 |
 |---|---|---|
 | 实例基线 | `docs/templates/dm8-instance-baseline-template.md` | `project-docs/facts/YYYY-MM-DD-dm8-instance.md` |
-| 持久层盘点 | 见本文 §3 表格 | `project-docs/facts/YYYY-MM-DD-persistence-inventory.md` |
+| 工程基线（含持久层盘点 / SQL 仓统计 / 测试现状） | `docs/templates/baseline-template.md` | `project-docs/facts/YYYY-MM-DD-baseline.md` |
+| 持久层盘点 | 见本文 §3 表格（或并入工程基线 §2） | `project-docs/facts/YYYY-MM-DD-persistence-inventory.md` |
 | 测试缺口 | `docs/templates/test-gap-template.md` | `project-docs/facts/YYYY-MM-DD-test-gap.md` |
 
 未知字段写 `<待填>`，**不要填默认值**。

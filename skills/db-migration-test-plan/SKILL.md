@@ -74,7 +74,7 @@ description: 读取 test-gap 缺口清单，按模块 × 测试类型 × 优先�
 
 ### 5. 产出执行计划
 
-写到 `project-docs/plans/YYYY-MM-DD-test-gap-plan.md`，结构如下（本工具包不另设模板文件，直接用本节结构）：
+写到 `project-docs/plans/YYYY-MM-DD-test-gap-plan.md`，复制 `docs/templates/test-gap-plan-template.md` 回填，结构如下：
 
 ```markdown
 ---

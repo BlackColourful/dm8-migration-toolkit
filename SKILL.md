@@ -147,11 +147,13 @@ docs/
     mysql-to-dm8-type-mapping.md     类型与 DDL 映射
     dm8-instance-parameters.md       实例级不可变参数与建库建用户
     dm8-error-codes.md               错误码 → 根因 → 处置
+    dm8-compatibility.md             特性边界总览（迁入视角，含框架层与测试基础设施）
   risks/known-risks-dm8.md           R-101 起编号的风险库
-  templates/                         基线 / 风险矩阵 / 测试缺口 / 验收报告
+  templates/                         实例基线 / 工程基线 / 风险矩阵 / 测试缺口 / 补测计划 / 验收报告
 skills/                              十个子技能
 fix-issue/                           跨工程可复用踩坑库（DM8 错误码级）
 scripts/                             扫描与校验脚本（只读，仅标准库）
+project-docs/                        工具包自身的计划 / 决策 / 领域流程（元治理）
 ```
 
 上面这个树是**工具包自身**。另有三个目录在**目标工程**里，工具包只读写、不创建：

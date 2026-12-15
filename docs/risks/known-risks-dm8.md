@@ -311,6 +311,50 @@ basis: example-app@feature/db-migration-dm8 实测 + DM8 8.1.4.80 实例
 
 **根因**：索引脚本里混了 10 条 `GATHER_TABLE_STATS` 和 1 条结束 `SELECT`，所以"语句数 > 索引数"。不同人数的是不同东西。
 
+### R-126 连接池对非主流 URL 的自动推断失败
+
+| 项 | 内容 |
+|---|---|
+| 触发 | 自定义 `DruidDataSource` Bean（如 `DruidDBConfig`）未显式 `setDriverClassName()`，或 `filters` 含 `wall`，Druid 从 `jdbc:dm://` 推断驱动类 / dbType 失败 |
+| 影响 | 启动即报驱动未知 / `dbType not support : null`，所有数据库操作不可用 |
+| 概率 | 中（用 Druid 且自定义 Bean 时） |
+| 检测 | 全项目搜 `DruidDataSource` Bean 配置是否调用 `setDriverClassName()`；搜 `filters.*wall`；搜 `connection-init-sql` 是否有方言相关语句 |
+| 处置 | 显式 `setDriverClassName("dm.jdbc.driver.DmDriver")`；移除 `wall` 过滤器或编程式设置 dbType；`connection-init-sql: SET NAMES utf8mb4` 直接删除；详见 `references/dm8-compatibility.md` §7.1（DM8 下上述组合为 🧪 待实测，先在目标实例验证） |
+| 责任方 | 研发 |
+
+### R-127 MyBatis `<foreach separator=";">` 拼多条 SQL
+
+| 项 | 内容 |
+|---|---|
+| 触发 | Mapper 用 `<foreach separator=";">` 生成多条 UPDATE/INSERT/DELETE，MySQL 下靠 `allowMultiQueries=true` 能跑 |
+| 影响 | DM8 驱动不执行多语句 batch，语法报错或只执行第一条（静默少更新） |
+| 概率 | 中 |
+| 检测 | `rg 'separator\s*=\s*";"' --glob '*.xml'` |
+| 处置 | 改单条 SQL + Service 层循环，或逐条执行；纳入 `db-migration-self-check` 的 A 类扩展检查（先在目标 DM8 实测确认行为） |
+| 责任方 | 研发 |
+
+### R-128 测试 DataSource 硬编码导致 Profile 切换失效
+
+| 项 | 内容 |
+|---|---|
+| 触发 | 集成测试里硬编码连接串 / 自建 `DataSource` 没读 `System.getProperty("it.db.*")`，或两套库共用同一份测试 profile |
+| 影响 | `-P integration-dm8` 切换不生效，双轨回归测的仍是库 A（假绿）；或测试数据串入另一套库 |
+| 概率 | 中 |
+| 检测 | `rg 'jdbc:(dm|mysql)://' src/test` 应只在配置文件中出现；核对测试读属性处是否 fail-fast |
+| 处置 | 测试统一从 `it.db.*` 系统属性读取并 fail-fast；每套库独立 profile，命名与 `maven-surefire-plugin` 的 `systemPropertyVariables` 一一对应（见 `sop/stage-1-test-baseline.md` §1.3） |
+| 责任方 | 研发 |
+
+### R-129 JdbcTemplate `GeneratedKeyHolder` 返回列不一致
+
+| 项 | 内容 |
+|---|---|
+| 触发 | 用 `Statement.RETURN_GENERATED_KEYS` 取自增主键，不同驱动返回的生成列数量 / 名称不一致 |
+| 影响 | `getKey()` 取到非预期列或抛多键异常 |
+| 概率 | 低（用 JdbcTemplate 手写 insert 时） |
+| 检测 | `rg 'RETURN_GENERATED_KEYS' --glob '*.java'` |
+| 处置 | 指定具体列名数组 `new String[]{"id"}`；MyBatis 侧优先 `useGeneratedKeys="true" keyProperty="id"`（DM8 已实测支持 `getGeneratedKeys`，见 function-mapping §8.1） |
+| 责任方 | 研发 |
+
 ## 七、待验证假设（R-9xx）
 
 以下结论来自单一工程，**换工程需重新验证**，不要直接当定论：
@@ -323,6 +367,11 @@ basis: example-app@feature/db-migration-dm8 实测 + DM8 8.1.4.80 实例
 | R-904 | 隐式转换宽松到 `int`/`varchar` 双向可用 | 换工程抽查真实列类型 |
 | R-905 | `BIT` 类型与 ORM 的映射 | 若工程用布尔列需实测 `TINYINT` vs `BIT` |
 | R-906 | 行内 `COMMENT` 支持度 | 用目标实例实测，不支持则统一拆 `COMMENT ON` |
+| R-907 | Druid 自定义 DataSource 对 `jdbc:dm://` 的驱动推断 / `wall` 过滤器 / `db-type` 行为 | 在目标实例上分别用默认配置、显式 `setDriverClassName`、去 `wall` 三种组合启动验证 |
+| R-908 | MyBatis `<foreach separator=";">` 多语句在 DM8 驱动的实际行为 | 单条 Mapper 复现：多语句是报错还是只执行第一条 |
+| R-909 | `GeneratedKeyHolder` + `RETURN_GENERATED_KEYS` 在 DM 驱动下返回列 | 单条 JdbcTemplate insert 打印 `keyHolder.getKeys()` 列集合 |
+| R-910 | `TINYINT(1)` 布尔列在 DM8 + 各 ORM 下的映射（`BIT` / `TINYINT`） | 若有布尔列，双轨各测一次读写与排序 |
+| R-911 | 字符串参数绑定到时间列（MyBatis / JdbcTemplate）在 DM8 是否宽松通过 | 双轨各测一次 `String` 与 `Timestamp` 两种绑定 |
 
 **R-9xx 的处理原则**：不写进方案当定论，只在"已实测工程"里引用；新工程进入 Stage 0 时逐条验证并升级为 R-1xx 或改判。
 

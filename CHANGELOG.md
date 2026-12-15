@@ -3,6 +3,27 @@
 All notable changes to this toolkit are documented here.
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 SemVer。
 
+## [0.2.0] - 2026-12-15
+
+对照同类 PG 系迁移工具包（瀚高 HighGo 版）结构，补齐工具包自身的治理文档、特性边界总览与两份下游模板；不改变已有的 DM8 实测结论与映射表口径。
+
+### Added
+
+- `CLAUDE.md`：仓库性质、核心架构、不可动摇的前提假设、Skill 写作约定、元治理目录说明
+- `docs/references/dm8-compatibility.md`：DM8 特性边界总览（标识符 / 分页 / DML / DDL / 字符串 / 日期 / 存储对象 / 驱动 / 事务执行计划 / 框架层与测试基础设施）
+- `docs/templates/baseline-template.md`：工程基线模板（目标库信息、持久层盘点、SQL 仓统计、真实 schema 对齐、测试现状）
+- `docs/templates/test-gap-plan-template.md`：Stage 1 补测执行计划模板（Task 结构、通用硬门禁、DM8 专项验收、进度追踪）
+- `project-docs/`：工具包自身元治理——`README.md`、`_meta/doc-catalog.yaml`、`decisions/` 三条（目标库 DM8 / 无兼容脚本路线 / 软链分发）、`plans/` 两条（v1.0.0 路线图 / 发布前自检清单）、`domain/` 标准业务流程
+- `docs/risks/known-risks-dm8.md` 新增 R-126～R-129（连接池自动推断、`<foreach separator=";">`、测试 DataSource 硬编码、`GeneratedKeyHolder`）与 R-907～R-911 待验证假设（均标 🧪 待实测）
+
+### Changed
+
+- `README.md` / `SKILL.md`：目录导航与参考入口补入 `CLAUDE.md`、`dm8-compatibility.md`、`project-docs/`、新模板
+- `docs/checklists/pre-research-checklist.md`：新增"工程基线已填"检查项
+- `skills/db-migration-baseline/SKILL.md`：产出表补入工程基线模板
+- `skills/db-migration-test-plan/SKILL.md`：指向 `docs/templates/test-gap-plan-template.md`
+- `VERSION`：`0.1.0` → `0.2.0`
+
 ## [0.1.0] - 2026-12-15
 
 首个公开整理版。

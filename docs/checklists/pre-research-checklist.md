@@ -80,6 +80,7 @@ updated: 2026-12-03
 - [ ] `scripts/dm8_scan.py` 已跑，输出 `project-docs/facts/*-dm8-scan.md` 与 `.json`
 - [ ] 风险矩阵骨架已生成（`../templates/risk-matrix-template.md`）
 - [ ] 实例基线已填（`../templates/dm8-instance-baseline-template.md`）
+- [ ] 工程基线已填（`../templates/baseline-template.md`，落 `project-docs/facts/YYYY-MM-DD-baseline.md`）
 - [ ] 测试缺口已填（`../templates/test-gap-template.md`）
 - [ ] 引号策略已预决策并写明理由
 

@@ -17,23 +17,25 @@
 
 ## 当前版本
 
-`0.1.0`（见 [VERSION](VERSION)）—— 首个公开整理版。工具包内容在实测项目（MySQL → DM8 8.1.4.80，`CASE_SENSITIVE=1`）上完成闭环并通过独立文档审核。
+`0.2.0`（见 [VERSION](VERSION)）—— 在 0.1.0 首个公开整理版基础上补齐工具包治理文档、特性边界总览与两份下游模板。工具包内容在实测项目（MySQL → DM8 8.1.4.80，`CASE_SENSITIVE=1`）上完成闭环并通过独立文档审核。
 
 ## 目录结构
 
 ```
 dm8-migration-toolkit/
 ├── SKILL.md                        总入口：定位、核心原则、类目字母表、十个子技能、速查
+├── CLAUDE.md                       仓库维护约定（给 AI 协作者看的工具包自身说明）
 ├── docs/
 │   ├── 2026-12-03-master-plan.md   母方案（范围、阶段、工期、命名约定）
 │   ├── sop/                        stage-0..5 六份作业指导书
 │   ├── checklists/                 前置调研 / 迁移 PR / 验收 三张清单
-│   ├── references/                 语法 / 函数 / 类型 / 实例参数 / 错误码 映射表
+│   ├── references/                 语法 / 函数 / 类型 / 实例参数 / 错误码映射 + 特性边界总览
 │   ├── risks/known-risks-dm8.md    R-101 起编号的风险库
-│   └── templates/                  基线 / 风险矩阵 / 测试缺口 / 迁移报告模板
+│   └── templates/                  实例基线 / 工程基线 / 风险矩阵 / 测试缺口 / 补测计划 / 迁移报告模板
 ├── skills/                         十个子技能（每个含独立 SKILL.md）
 ├── fix-issue/                      跨工程可复用踩坑库（DM8 错误码级，19 条）
 ├── scripts/                        只读脚本（仅标准库）
+├── project-docs/                   工具包自身的计划 / 决策 / 领域流程（元治理）
 └── VERSION / README.md / CHANGELOG.md
 ```
 
@@ -100,6 +102,8 @@ python -I <toolkit>/scripts/dm8_statement_count.py <文件.sql>
 
 - [SKILL.md](SKILL.md) —— 总入口（**建议先读**）
 - [docs/2026-12-03-master-plan.md](docs/2026-12-03-master-plan.md) —— 母方案
+- [docs/references/dm8-compatibility.md](docs/references/dm8-compatibility.md) —— DM8 特性边界总览（迁入视角）
 - [docs/references/dm8-error-codes.md](docs/references/dm8-error-codes.md) —— 错误码 → 根因 → 处置
 - [docs/risks/known-risks-dm8.md](docs/risks/known-risks-dm8.md) —— 风险库
 - [fix-issue/README.md](fix-issue/README.md) —— 踩坑库索引
+- [project-docs/README.md](project-docs/README.md) —— 工具包自身的元治理记录
