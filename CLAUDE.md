@@ -106,4 +106,4 @@ Skill 统一结构：触发场景 → 前置条件 → 输入 → 执行步骤 �
 - 新增一条踩坑：先判断是否通用（其他 MySQL→DM8 工程也会遇到）再放入根目录 `fix-issue/`，否则留工程本地
 - 新增对照表条目：同步在相关 Skill 的"后续步骤"里建立引用
 - 新增 `project-docs/` 下的文档：同步更新 `project-docs/_meta/doc-catalog.yaml`
-- 发布前自检：按 `project-docs/plans/2026-12-15-toolkit-smoke-test.md` 逐项执行
+- 发布前自检：`python -I scripts/toolkit_selfcheck.py`（退出码 0 = 通过；口径见 `project-docs/plans/2026-12-15-toolkit-smoke-test.md`）

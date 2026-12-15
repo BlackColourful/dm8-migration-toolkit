@@ -17,7 +17,7 @@
 
 ## 当前版本
 
-`0.2.1`（见 [VERSION](VERSION)）—— 在 0.1.0 首个公开整理版基础上补齐工具包治理文档、特性边界总览与两份下游模板，并补 MIT 许可证与文档互链。工具包内容在实测项目（MySQL → DM8 8.1.4.80，`CASE_SENSITIVE=1`）上完成闭环并通过独立文档审核。
+`0.2.2`（见 [VERSION](VERSION)）—— 在 0.1.0 首个公开整理版基础上补齐工具包治理文档、特性边界总览与两份下游模板，并补 MIT 许可证、文档互链、发布前自检脚本与 CI。工具包内容在实测项目（MySQL → DM8 8.1.4.80，`CASE_SENSITIVE=1`）上完成闭环并通过独立文档审核。
 
 ## 目录结构
 
@@ -34,8 +34,9 @@ dm8-migration-toolkit/
 │   └── templates/                  实例基线 / 工程基线 / 风险矩阵 / 测试缺口 / 补测计划 / 迁移报告模板
 ├── skills/                         十个子技能（每个含独立 SKILL.md）
 ├── fix-issue/                      跨工程可复用踩坑库（DM8 错误码级，19 条）
-├── scripts/                        只读脚本（仅标准库）
+├── scripts/                        只读脚本（仅标准库，含发布前自检 toolkit_selfcheck.py）
 ├── project-docs/                   工具包自身的计划 / 决策 / 领域流程（元治理）
+├── .github/workflows/              CI：push / PR 时运行 toolkit_selfcheck.py
 └── VERSION / README.md / CHANGELOG.md
 ```
 
@@ -83,6 +84,7 @@ ln -s /path/to/dm8-migration-toolkit ~/.zcode/skills/dm8-migration-toolkit
 | `scripts/dm8_scan.py` | MySQL → DM8 改造点扫描（配置 / SQL / DDL / 制品），输出 md + json |
 | `scripts/dm8_verify_schema.py` | 实体字段 ↔ DDL 逐列对齐校验，报漂移列 |
 | `scripts/dm8_statement_count.py` | DDL 语句计数与对象计数 |
+| `scripts/toolkit_selfcheck.py` | 发布前工具包自检（结构 / 链接 / 脱敏 / 脚本一致性 / 版本），CI 门禁 |
 
 脚本**只读**，不改工程文件，不输出凭据值，仅依赖 Python 标准库。全部以 `python -I` 调用，避免与工程内同名模块冲突：
 
@@ -90,7 +92,10 @@ ln -s /path/to/dm8-migration-toolkit ~/.zcode/skills/dm8-migration-toolkit
 python -I <toolkit>/scripts/dm8_scan.py <工程目录> --tracked-only -o <输出目录>
 python -I <toolkit>/scripts/dm8_verify_schema.py --ddl <init_dm.sql> --src <实体源码目录>
 python -I <toolkit>/scripts/dm8_statement_count.py <文件.sql>
+python -I <toolkit>/scripts/toolkit_selfcheck.py        # 修改工具包后自检，退出码 0 = 通过
 ```
+
+`.github/workflows/selfcheck.yml` 在 push / PR 时自动执行上述自检与脚本 `--help` 冒烟。
 
 ## 迭代约定
 

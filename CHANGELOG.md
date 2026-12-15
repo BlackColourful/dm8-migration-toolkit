@@ -3,6 +3,20 @@
 All notable changes to this toolkit are documented here.
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 SemVer。
 
+## [0.2.2] - 2026-12-15
+
+把发布前自检清单脚本化并接入 CI。
+
+### Added
+
+- `scripts/toolkit_selfcheck.py`：只读、仅标准库的发布前自检（S1 结构完整性 / S2 引用可达 / S3 脱敏与占位 / S4 脚本一致性（`RULES`=72）/ S5 版本与 CHANGELOG 小节），退出码 0 = 通过
+- `.github/workflows/selfcheck.yml`：push / PR / 手动触发时运行 `toolkit_selfcheck.py` 与三个脚本 `--help` 冒烟
+- `README.md`、`SKILL.md`、`project-docs/plans/2026-12-15-toolkit-smoke-test.md` 补充自检脚本与 CI 的说明
+
+### Changed
+
+- `VERSION`：`0.2.1` → `0.2.2`
+
 ## [0.2.1] - 2026-12-15
 
 发布收尾：补许可证、文档互链与版本号。

@@ -10,6 +10,9 @@ status: active
 # 发布前工具包自检清单
 
 > 用途：每次修改工具包准备提交 / 发布前，逐项执行，确认交付物本身可用。不替代下游工程的六阶段 SOP。
+>
+> **已脚本化**：S1–S5 由 `python -I scripts/toolkit_selfcheck.py` 自动检查（退出码 0 = 全过），
+> 并在 `.github/workflows/selfcheck.yml` 中于 push / PR 时自动运行；下表保留为人工核对口径。
 
 ## S1 结构完整性
 

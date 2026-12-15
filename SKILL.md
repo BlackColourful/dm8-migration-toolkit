@@ -187,6 +187,7 @@ project-docs/                        工具包自身的计划 / 决策 / 领域�
 | `scripts/dm8_scan.py` | MySQL → DM8 改造点扫描（配置 / SQL / DDL 三层），输出 md + json | 源码或制品目录 |
 | `scripts/dm8_verify_schema.py` | 实体字段 ↔ DDL 逐列对齐校验，报漂移列 | DDL 文件 + 实体源码目录 |
 | `scripts/dm8_statement_count.py` | DDL 脚本语句计数与对象计数（给"到底几个索引"类争议定案） | 任意 .sql |
+| `scripts/toolkit_selfcheck.py` | 发布前工具包自检（结构 / 链接 / 脱敏 / 脚本一致性 / 版本），退出码 0 = 通过 | 无（默认取脚本上一级为根） |
 
 脚本**只读**，不改任何工程文件，不输出凭据值。若工程已有 `xinchuang-toolkit/scripts/fatjar.py`，`dm8_scan.py` 复用其 jar 遍历逻辑。
 
