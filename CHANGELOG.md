@@ -3,6 +3,20 @@
 All notable changes to this toolkit are documented here.
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 SemVer。
 
+## [0.2.1] - 2026-12-15
+
+发布收尾：补许可证、文档互链与版本号。
+
+### Added
+
+- `LICENSE`（MIT License）
+- `docs/sop/stage-0-kickoff.md`、`docs/sop/stage-4-dialect-adapt.md`、`docs/checklists/acceptance-checklist.md` 增加指向 `docs/references/dm8-compatibility.md` 等相关文档的互链小节
+- `README.md` 增加许可证说明
+
+### Changed
+
+- `VERSION`：`0.2.0` → `0.2.1`
+
 ## [0.2.0] - 2026-12-15
 
 对照同类 PG 系迁移工具包（瀚高 HighGo 版）结构，补齐工具包自身的治理文档、特性边界总览与两份下游模板；不改变已有的 DM8 实测结论与映射表口径。

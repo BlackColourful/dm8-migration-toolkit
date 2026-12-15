@@ -315,6 +315,12 @@ fix(dm8): <类别> - <简短描述>
 - [ ] 统计类 SQL 有 MySQL vs DM8 的数值对比记录
 - [ ] 每条 commit 可对应到风险矩阵条目
 
+## 相关文档
+
+- DM8 特性边界总览（标识符 / 分页 / DML / DDL / 字符串 / 日期 / 存储对象 / 框架层）：`../references/dm8-compatibility.md`
+- 语法 / 函数 / 类型映射：`../references/mysql-to-dm8-syntax-mapping.md`、`../references/mysql-to-dm8-function-mapping.md`、`../references/mysql-to-dm8-type-mapping.md`
+- 错误码速查：`../references/dm8-error-codes.md`
+
 ## 后续
 
 → Stage 5：`sop/stage-5-verify-deliver.md`

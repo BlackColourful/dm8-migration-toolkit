@@ -188,6 +188,12 @@ python -I <toolkit>/scripts/dm8_scan.py <工程目录> \
 - `project-docs/facts/YYYY-MM-DD-risk-matrix.md`（初版，仅有候选条目）
 - `project-docs/facts/YYYY-MM-DD-test-gap.md`
 
+## 相关文档
+
+- DM8 特性边界总览（迁入视角，含框架层与测试基础设施）：`../references/dm8-compatibility.md`
+- 实例参数查询命令：`../references/dm8-instance-parameters.md`
+- 工程基线模板：`../templates/baseline-template.md`
+
 ## 后续
 
 → Stage 1：`sop/stage-1-test-baseline.md`

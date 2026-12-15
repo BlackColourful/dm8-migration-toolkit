@@ -100,6 +100,13 @@ updated: 2026-12-03
 
 若答案是否，说明「与预案的差异」与踩坑记录写得不够。回去补。
 
+## 相关文档
+
+- DM8 特性边界总览：`../references/dm8-compatibility.md`
+- 验收报告模板：`../templates/migration-report-template.md`
+- 风险库：`../risks/known-risks-dm8.md`
+- 踩坑库：`../../fix-issue/README.md`
+
 ## 签字
 
 | 门禁 | 结论 |
