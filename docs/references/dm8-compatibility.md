@@ -145,8 +145,8 @@ topic: 达梦 DM8 特性边界总览（MySQL 迁入视角）
 
 ## 4. 字符集、排序规则与时区
 
-- 实例级 `UNICODE_FLAG=0` 即 UTF-8，应用侧不需要 `characterEncoding`；`charset` 在 DM8 是另一组参数（`CHARSET`）。
-- `LENGTH_IN_CHAR=0` 时 `VARCHAR(n)` 按**字节**计长，中文列需重算长度（R-117）；`=1` 时按字符。
+- 实例级 `UNICODE_FLAG=0` 通常按 UTF-8 解释，应用侧不需要 `characterEncoding`；**但 2026-12-16 实测某 8.1.4.80 实例 `UNICODE_FLAG=0` 而 `RAWTOHEX('中')=D6D0`、`LENGTHB('中')=2`（GBK/GB18030 2 字节/汉字）**，字符集须以 `RAWTOHEX`/`LENGTHB` 编码级实测为准（R-913 / `fix-issue/dm8-022`）；`charset` 在 DM8 是另一组参数（`CHARSET`）。
+- `LENGTH_IN_CHAR=0` 时 `VARCHAR(n)` 按**字节**计长，中文列需按实测字节宽重算长度（R-117：2 字节/汉字约 `n/2` 汉字，3 字节/汉字约 `n/3` 汉字）；`=1` 时按字符。
 - 字符串比较受 `BLANK_PAD_MODE` 影响；大小写敏感由实例级 `CASE_SENSITIVE` 决定，不是列级 collation。
 - DM8 无 MySQL 的 `serverTimezone` 概念。确认 JVM `-Duser.timezone` 与库内时间语义一致；时间字段在**跨零点、跨月末**场景验收。
 - 时区 / 字符集相关 JDBC URL 参数（`characterEncoding` / `useUnicode`）一律删除，留着不报错但误导后来人。

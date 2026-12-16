@@ -3,6 +3,22 @@
 All notable changes to this toolkit are documented here.
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 SemVer。
 
+## [0.3.1] - 2026-12-16
+
+由实测回灌：`UNICODE_FLAG=0` 不等于 UTF-8，字符集须以编码级实测为准。
+
+### Added
+
+- `fix-issue/dm8-022-charset-unicode-flag-misleading.md`：某 DM DBMS 8.1.4.80 实例 `UNICODE_FLAG=0`、`GLOBAL_CHARSET=0`，但 `RAWTOHEX('中')=D6D0`、`LENGTHB('中')=2`（GBK/GB18030 2 字节/汉字）；`LENGTH_IN_CHAR=0` 下 `VARCHAR(200)` 可存 100 汉字、101 超长报错
+- `docs/risks/known-risks-dm8.md`：新增 R-913（`UNICODE_FLAG=0` 是否等于 UTF-8 字符集）；R-117 检测/处置补充“按实测字节宽重算（非固定 ×3）”
+
+### Changed
+
+- `docs/references/dm8-instance-parameters.md`：`UNICODE_FLAG` 行补充“不可仅凭此值判定”，新增编码级实测 SQL 与列宽估算说明
+- `docs/references/dm8-compatibility.md`：字符集行改为“须以 `RAWTOHEX`/`LENGTHB` 实测为准”，补 R-913 / dm8-022
+- `fix-issue/README.md`：索引新增 DM8-022
+- `VERSION`：`0.3.0` → `0.3.1`
+
 ## [0.3.0] - 2026-12-16
 
 由某 Spring Boot 2.0.3 + MyBatis（XML）工程实测回灌：空串语义实例相关、隐式转换非全双向。

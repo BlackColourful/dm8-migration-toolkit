@@ -43,6 +43,7 @@
 | [DM8-019](dm8-019-create-if-not-exists.md) | `语法分析出错`，语句是 `CREATE TABLE IF NOT EXISTS` | DM8 无此语法；重复执行报 `-2124` | — |
 | [DM8-020](dm8-020-empty-string-instance-dependent.md) | 空串是否等于 NULL：`'' IS NULL` 在某实例为 NOTNULL | 空串/NULL 语义依实例而定，`col != ''` 不一定静默 0 行（与 `dm8-016` 互补） | R-118 / R-912 |
 | [DM8-021](dm8-021-implicit-conversion-invalid-number.md) | `无效的数字`（隐式转换） | `varchar` 列含非数字时与数值比较、`int` 列与非数字字符串比较报错；非全双向 | R-904 |
+| [DM8-022](dm8-022-charset-unicode-flag-misleading.md) | 列宽估算偏差 / `列[XXX]长度超出定义` | `UNICODE_FLAG=0` 不等于 UTF-8：某实例 `RAWTOHEX('中')=D6D0`、`LENGTHB('中')=2`（GBK/GB18030 2 字节/汉字），字符集须以编码级实测为准 | R-117 / R-913 |
 
 ## 使用方式
 

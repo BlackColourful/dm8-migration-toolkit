@@ -213,8 +213,8 @@ basis: example-app@feature/db-migration-dm8 实测 + DM8 8.1.4.80 实例
 | 触发 | 实例 `LENGTH_IN_CHAR=0`，`VARCHAR(10)` 从 10 字符变 10 字节 |
 | 影响 | 中文超长插入报错；或数据迁移时截断 |
 | 概率 | 视实例参数 |
-| 检测 | Stage 0 查 `LENGTH_IN_CHAR`；对含中文的列做边界插入测试 |
-| 处置 | `LENGTH_IN_CHAR=0` 时长度乘系数（中文按 ×3），或改 `VARCHAR(n CHAR)` 语法（需实测本版本支持） |
+| 检测 | Stage 0 查 `LENGTH_IN_CHAR`；对含中文的列做边界插入测试；**并用 `RAWTOHEX('中')` / `LENGTHB('中')` 实测字符集字节宽**（见 R-913 / fix-issue/dm8-022） |
+| 处置 | `LENGTH_IN_CHAR=0` 时长度按实测字节宽重算（既有实测实例为 2 字节/汉字，非固定 ×3），或改 `VARCHAR(n CHAR)` 语法（需实测本版本支持） |
 | 责任方 | 研发 + 方案负责人 |
 
 ### R-118 空串等于 NULL 导致静默 0 行
@@ -373,6 +373,7 @@ basis: example-app@feature/db-migration-dm8 实测 + DM8 8.1.4.80 实例
 | R-910 | `TINYINT(1)` 布尔列在 DM8 + 各 ORM 下的映射（`BIT` / `TINYINT`） | 若有布尔列，双轨各测一次读写与排序 |
 | R-911 | 字符串参数绑定到时间列（MyBatis / JdbcTemplate）在 DM8 是否宽松通过 | **已实测通过（2026-12-16）**：`setString("2000-01-01 00:00:00")` 与 `setTimestamp` 对 `TIMESTAMP` 列比较均命中；`TO_CHAR` 往返 `2026-01-02 03:04:05` 正确；双轨（String / Timestamp 两种绑定）单独测了 DM8 侧，建议仍用 `Timestamp` 绑定 |
 | R-912 | 空串是否等于 NULL（`'' IS NULL`）依实例而定 | 在某 DM DBMS 8.1.4.80 / `COMPATIBLE_MODE=0` / `CASE_SENSITIVE=1` / `LENGTH_IN_CHAR=0` 实例上 `'' IS NULL` 为 NOTNULL、`'' = ''` 为 EQ、`col != ''` 可选出非空行（见 fix-issue/dm8-020）；与 dm8-016 的“空串即 NULL”不一致 → 跨实例前须在目标实例实测此项 |
+| R-913 | `UNICODE_FLAG=0` 是否等于 UTF-8 字符集 | **已实测不一致（2026-12-16，见 fix-issue/dm8-022）**：某 DM DBMS 8.1.4.80 实例 `UNICODE_FLAG=0`、`GLOBAL_CHARSET=0`，但 `RAWTOHEX('中')=D6D0`、`LENGTHB('中')=2`（GBK/GB18030 2 字节/汉字，非 UTF-8 3 字节）；`LENGTH_IN_CHAR=0` 下 `VARCHAR(200)` 可存 100 汉字、101 超长报错 → 字符集必须以 `RAWTOHEX`/`LENGTHB` 编码级实测为准 |
 
 **R-9xx 的处理原则**：不写进方案当定论，只在"已实测工程"里引用；新工程进入 Stage 0 时逐条验证并升级为 R-1xx 或改判。
 

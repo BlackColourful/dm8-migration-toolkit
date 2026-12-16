@@ -13,10 +13,20 @@ topic: DM8 实例级参数、建库建用户与权限
 |---|---|---|---|
 | `CASE_SENSITIVE` | `SELECT SF_GET_CASE_SENSITIVE_FLAG();` | `1` 敏感 / `0` 不敏感 | 决定整个引号策略 |
 | `PAGE_SIZE` | `SELECT PARA_VALUE FROM V$DM_INI WHERE PARA_NAME='PAGE_SIZE';` | **字节**：8192 / 16384 / 32768（即 8/16/32 KB） | 单行上限、大字段性能。查询返回值是字节数，别当 KB 读 |
-| `UNICODE_FLAG` | 同上 | `0`=UTF-8, `1`=GB18030, `2`=EUC-KR | 字符集 |
+| `UNICODE_FLAG` | 同上 | `0`=UTF-8, `1`=GB18030, `2`=EUC-KR | 字符集；**不可仅凭此值判定**，须用 `RAWTOHEX('中')` / `LENGTHB('中')` 实测（见下） |
 | `LENGTH_IN_CHAR` | 同上 | `0`=字节, `1`=字符 | `VARCHAR(n)` 语义 |
 | `BLANK_PAD_MODE` | 同上 | `0`/`1` | 字符串比较与索引 |
 | `CHARSET` | 同上 | `0`=GB18030, `1`=UTF-8, `2`=EUC-KR | 老参数，与 `UNICODE_FLAG` 关联 |
+
+**字符集判定必须以编码级实测为准（2026-12-16 实测回灌，见 `fix-issue/dm8-022`）**：
+
+```sql
+SELECT SF_GET_UNICODE_FLAG() FROM DUAL;
+SELECT RAWTOHEX('中') FROM DUAL;   -- E4B8AD=UTF-8；D6D0=GBK/GB18030
+SELECT LENGTHB('中') FROM DUAL;    -- 3=UTF-8；2=GBK/GB18030
+```
+
+某 DM DBMS 8.1.4.80 实例实测 `UNICODE_FLAG=0`、`GLOBAL_CHARSET=0`，但 `RAWTOHEX('中')=D6D0`、`LENGTHB('中')=2`（GBK/GB18030 2 字节/汉字）——即 `UNICODE_FLAG=0` 不等于 UTF-8 3 字节/汉字。列宽估算（`LENGTH_IN_CHAR=0`）应按实测字节数计算：2 字节/汉字 → `VARCHAR(n)` 约 `n/2` 汉字；3 字节/汉字 → 约 `n/3` 汉字。
 
 ### 1.1 实测实例快照（可作为参照）
 
