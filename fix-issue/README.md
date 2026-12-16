@@ -41,6 +41,8 @@
 | [DM8-017](dm8-017-hibernate-dialect-dead-config.md) | 启动无 `HHH000400`，运行期才报错 | 配置块未被加载 / 被覆盖 | R-108 |
 | [DM8-018](dm8-018-compatible-mode-noop.md) | 加了 `compatibleMode=mysql` 但行为没变 | 该参数对 SQL 行为零效果 | — |
 | [DM8-019](dm8-019-create-if-not-exists.md) | `语法分析出错`，语句是 `CREATE TABLE IF NOT EXISTS` | DM8 无此语法；重复执行报 `-2124` | — |
+| [DM8-020](dm8-020-empty-string-instance-dependent.md) | 空串是否等于 NULL：`'' IS NULL` 在某实例为 NOTNULL | 空串/NULL 语义依实例而定，`col != ''` 不一定静默 0 行（与 `dm8-016` 互补） | R-118 / R-912 |
+| [DM8-021](dm8-021-implicit-conversion-invalid-number.md) | `无效的数字`（隐式转换） | `varchar` 列含非数字时与数值比较、`int` 列与非数字字符串比较报错；非全双向 | R-904 |
 
 ## 使用方式
 

@@ -49,7 +49,7 @@ topic: 达梦 DM8 特性边界总览（MySQL 迁入视角）
 | 非聚合列未进 `GROUP BY` | 宽松 | ❌ 严格模式 | 全部进 `GROUP BY`，或 `MAX()` 且语义正确 | D 类 |
 | `SELECT t.* ... GROUP BY t.id` | 可用 | ❌ 非法 | 改 `SELECT DISTINCT t.*` 或 `EXISTS`；注意 `ORDER BY` 项须在 `DISTINCT` 投影里 | D 类 / `dm8-011` |
 | `DISTINCT` + `ORDER BY` 非投影列 | 可用 | ❌ `ORDER BY项不在DISTINCT查询项中` | 投影列补齐 | `dm8-011` |
-| 空串语义 | `''` 与 `NULL` 不同 | 空串即 `NULL`，`col != ''` 静默 0 行 | `LENGTH(col) > 0` / `IS NULL` | D 类 / `dm8-016` |
+| 空串语义 | `''` 与 `NULL` 不同 | **依实例而定（🧪 需在目标实例实测）**：部分实例空串即 `NULL`（`dm8-016`）；2026-12-16 在 DM 8.1.4.80/COMPATIBLE_MODE=0 实例上实测 `'' IS NULL` 为假、`'' = ''` 为真（`dm8-020`）。稳妥写法 `LENGTH(col) > 0` / `IS NULL AND LENGTH(TRIM(col)) > 0` | `LENGTH(col) > 0` / `IS NULL` | D 类 / `dm8-016` / `dm8-020` |
 | `--` 注释无空格 | `--x` | ⚠️ 可能被解析出错 | 统一写 `-- ` | D 类 |
 
 ### 2.3 DML

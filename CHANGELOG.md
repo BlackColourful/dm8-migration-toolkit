@@ -3,6 +3,22 @@
 All notable changes to this toolkit are documented here.
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 SemVer。
 
+## [0.3.0] - 2026-12-16
+
+由某 Spring Boot 2.0.3 + MyBatis（XML）工程实测回灌：空串语义实例相关、隐式转换非全双向。
+
+### Added
+
+- `fix-issue/dm8-020-empty-string-instance-dependent.md`：空串是否等于 NULL 依实例而定（`'' IS NULL` 实测为 NOTNULL；与 dm8-016 互补）
+- `fix-issue/dm8-021-implicit-conversion-invalid-number.md`：`varchar` 列与数值比较 / `int` 列与非数字字符串比较报 `无效的数字`
+- `docs/risks/known-risks-dm8.md`：新增 R-912（空串语义依实例）；R-904 改判为“仅字符串内容全为数字时成立”；R-911 标记已实测通过
+
+### Changed
+
+- `docs/references/dm8-compatibility.md`：空串语义行改为“依实例而定（🧪 需在目标实例实测）”，补 `dm8-020`
+- `fix-issue/README.md`：索引新增 DM8-020 / DM8-021
+- `VERSION`：`0.2.2` → `0.3.0`
+
 ## [0.2.2] - 2026-12-15
 
 把发布前自检清单脚本化并接入 CI。

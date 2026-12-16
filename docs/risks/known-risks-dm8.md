@@ -364,14 +364,15 @@ basis: example-app@feature/db-migration-dm8 实测 + DM8 8.1.4.80 实例
 | R-901 | 驱动 8.1.3.100 对服务端 8.1.4.80 完全兼容 | 换工程重跑全量集成测试 |
 | R-902 | `?compatibleMode=mysql` 对 DM8 零效果 | 三种 URL 跑同一批 SQL 比对结果 |
 | R-903 | `LIMIT m,n` 全形态可用 | 含绑定变量、子查询场景各测一次 |
-| R-904 | 隐式转换宽松到 `int`/`varchar` 双向可用 | 换工程抽查真实列类型 |
+| R-904 | 隐式转换宽松到 `int`/`varchar` 双向可用 | **已改判（2026-12-16 实测，见 fix-issue/dm8-021）**：仅在字符串内容全为数字时成立；`varchar` 列与数值比较（列含非数字）或 `int` 列与非数字字符串比较报 `无效的数字` |
 | R-905 | `BIT` 类型与 ORM 的映射 | 若工程用布尔列需实测 `TINYINT` vs `BIT` |
 | R-906 | 行内 `COMMENT` 支持度 | 用目标实例实测，不支持则统一拆 `COMMENT ON` |
 | R-907 | Druid 自定义 DataSource 对 `jdbc:dm://` 的驱动推断 / `wall` 过滤器 / `db-type` 行为 | 在目标实例上分别用默认配置、显式 `setDriverClassName`、去 `wall` 三种组合启动验证 |
 | R-908 | MyBatis `<foreach separator=";">` 多语句在 DM8 驱动的实际行为 | 单条 Mapper 复现：多语句是报错还是只执行第一条 |
 | R-909 | `GeneratedKeyHolder` + `RETURN_GENERATED_KEYS` 在 DM 驱动下返回列 | 单条 JdbcTemplate insert 打印 `keyHolder.getKeys()` 列集合 |
 | R-910 | `TINYINT(1)` 布尔列在 DM8 + 各 ORM 下的映射（`BIT` / `TINYINT`） | 若有布尔列，双轨各测一次读写与排序 |
-| R-911 | 字符串参数绑定到时间列（MyBatis / JdbcTemplate）在 DM8 是否宽松通过 | 双轨各测一次 `String` 与 `Timestamp` 两种绑定 |
+| R-911 | 字符串参数绑定到时间列（MyBatis / JdbcTemplate）在 DM8 是否宽松通过 | **已实测通过（2026-12-16）**：`setString("2000-01-01 00:00:00")` 与 `setTimestamp` 对 `TIMESTAMP` 列比较均命中；`TO_CHAR` 往返 `2026-01-02 03:04:05` 正确；双轨（String / Timestamp 两种绑定）单独测了 DM8 侧，建议仍用 `Timestamp` 绑定 |
+| R-912 | 空串是否等于 NULL（`'' IS NULL`）依实例而定 | 在某 DM DBMS 8.1.4.80 / `COMPATIBLE_MODE=0` / `CASE_SENSITIVE=1` / `LENGTH_IN_CHAR=0` 实例上 `'' IS NULL` 为 NOTNULL、`'' = ''` 为 EQ、`col != ''` 可选出非空行（见 fix-issue/dm8-020）；与 dm8-016 的“空串即 NULL”不一致 → 跨实例前须在目标实例实测此项 |
 
 **R-9xx 的处理原则**：不写进方案当定论，只在"已实测工程"里引用；新工程进入 Stage 0 时逐条验证并升级为 R-1xx 或改判。
 
