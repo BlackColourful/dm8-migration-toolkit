@@ -11,13 +11,13 @@
 
 - **六阶段 SOP**：摸底 → 测试兜底 → 配置切换 → Schema 迁移 → 方言适配 → 验收交付
 - **10 个子技能**（`skills/`）：每个阶段有对应的可调用子技能，全流程编排见 `work-cycle-auto`
-- **错误码级踩坑库**（`fix-issue/`）：19 条 DM8 实测坑，按现象 / 根因 / 修复 / 来源四要素记录
+- **错误码级踩坑库**（`fix-issue/`）：22 条 DM8 实测坑，按现象 / 根因 / 修复 / 来源四要素记录
 - **参考映射表**（`docs/references/`）：语法 / 函数 / 类型 / 实例参数 / 错误码
 - **只读校验脚本**（`scripts/`）：扫描、Schema 校验、DDL 语句计数
 
 ## 当前版本
 
-`0.2.2`（见 [VERSION](VERSION)）—— 在 0.1.0 首个公开整理版基础上补齐工具包治理文档、特性边界总览与两份下游模板，并补 MIT 许可证、文档互链、发布前自检脚本与 CI。工具包内容在实测项目（MySQL → DM8 8.1.4.80，`CASE_SENSITIVE=1`）上完成闭环并通过独立文档审核。
+`0.3.1`（见 [VERSION](VERSION)）—— 在 0.2.2 基础上，0.3.0 回灌空串语义依实例（dm8-020）、隐式转换非全双向（dm8-021）、R-912/R-904 改判/R-911；0.3.1 回灌字符集实测（dm8-022：`UNICODE_FLAG=0` 不等于 UTF-8，须以 `RAWTOHEX`/`LENGTHB` 为准）、R-913 与 R-117 备注。工具包内容在实测项目（MySQL → DM8 8.1.4.80，`CASE_SENSITIVE=1`）上完成闭环并通过独立文档审核。
 
 ## 目录结构
 
@@ -33,7 +33,7 @@ dm8-migration-toolkit/
 │   ├── risks/known-risks-dm8.md    R-101 起编号的风险库
 │   └── templates/                  实例基线 / 工程基线 / 风险矩阵 / 测试缺口 / 补测计划 / 迁移报告模板
 ├── skills/                         十个子技能（每个含独立 SKILL.md）
-├── fix-issue/                      跨工程可复用踩坑库（DM8 错误码级，19 条）
+├── fix-issue/                      跨工程可复用踩坑库（DM8 错误码级，22 条）
 ├── scripts/                        只读脚本（仅标准库，含发布前自检 toolkit_selfcheck.py）
 ├── project-docs/                   工具包自身的计划 / 决策 / 领域流程（元治理）
 ├── .github/workflows/              CI：push / PR 时运行 toolkit_selfcheck.py
